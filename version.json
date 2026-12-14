@@ -1,16 +1,16 @@
 {
-  "version": "2.6.0",
+  "version": "2.6.1",
   "name": "XMusicStation Auto Playlist & Queue Manager",
   "updatedAt": "2026-12-14",
   "playlistsCount": 3,
   "totalSongs": 300,
   "repository": "https://github.com/hotrocvst-cell/xmusic-station",
   "releaseNotes": [
+    "Sửa lỗi nạp kho nhạc mới không cập nhật số phiên bản (PLAYLISTS_VERSION) khi cập nhật từ GitHub",
     "Tạo lại 3 BXH V-Pop, Rap & Remix tiết tấu vui nhộn (không nhạc buồn/lofi) và thêm tính năng kiểm tra bài hát mới cập nhật",
     "Sửa lỗi tìm kiếm bài hát idx is not defined, bổ sung host_permissions và cải tiến phản hồi nút kiểm tra cập nhật GitHub",
     "v2.5.0: Tuyển chọn 3 playlist đỉnh cao V-Pop (100 bài/playlist = 300 bài): Nhạc Việt Sôi Động 2026, Top Hit Rap Việt, Ballad Cảm Xúc Sâu Lắng.",
-    "Sửa triệt để nút 'Cập Nhật': Tự động chuyển tab và kiểm tra ngay bản phát hành từ GitHub Admin.",
-    "Sửa triệt để nút 'Nhập': Hỗ trợ 2 chế độ nạp trực tiếp từ file JSON sao lưu vừa xuất hoặc dán mã chia sẻ XMPL2."
+    "Sửa triệt để nút 'Cập Nhật': Tự động chuyển tab và kiểm tra ngay bản phát hành từ GitHub Admin."
   ],
   "downloadUrls": {
     "samplePlaylists": "https://raw.githubusercontent.com/hotrocvst-cell/xmusic-station/main/sample-playlists.json",

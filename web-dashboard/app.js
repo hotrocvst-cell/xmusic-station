@@ -5067,7 +5067,8 @@ console.log('✅ Đã đồng bộ thành công ' + ${currentPlaylists.length} +
             const plData = await plRes.json();
             if (Array.isArray(plData) && plData.length > 0) {
               smartUpdatePlaylists(plData, true);
-              showToast(`Đã đồng bộ ${plData.length} playlist từ Admin!`, 'success');
+              localStorage.setItem('xmusic_playlists_version', remote.version);
+              showToast(`Đã đồng bộ ${plData.length} playlist (v${remote.version}) từ Admin!`, 'success');
               checkDashboardGithubUpdates(resultContainer);
             } else {
               showToast('Dữ liệu playlist từ Admin không hợp lệ!', 'error');

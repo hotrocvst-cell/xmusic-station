@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         XMusicStation - Tự Động Đăng Nhập & Tạo Playlist Phát Nhạc (Left Sidebar)
 // @namespace    https://github.com/hotrocvst-cell/xmusic-station
-// @version      2.6.0
+// @version      2.6.1
 // @description  Kho 300 bài hát tuyển chọn (100 bài/playlist), chia sẻ playlist qua mã, đồng bộ Cloud chính thức từ hotrocvst-cell/xmusic-station
 // @author       hotrocvst-cell
 // @match        *://player.xmusicstation.com/*
@@ -33,7 +33,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.6.0';
+  const APP_VERSION = '2.6.1';
   console.log('[XMusic Assistant] Initializing script v' + APP_VERSION + ' (Cloud Sync & 3 Curated Playlists - 300 Songs)...');
 
   // Default configuration
@@ -5200,13 +5200,14 @@
           applyBtn.disabled = true;
           try {
             const plRes = await fetch(`${OFFICIAL_GITHUB_REPO.rawPlaylistsUrl}?t=${Date.now()}`);
+            if (!plRes.ok) throw new Error('HTTP ' + plRes.status);
             const plData = await plRes.json();
             if (Array.isArray(plData) && plData.length > 0) {
-              smartUpdatePlaylists(plData, true);
+              smartUpdatePlaylists(plData, true, remote.version);
               setActivePlaylistId(plData[0].id);
               updatePlaylistSelect();
               renderCurrentPlaylistSongs();
-              showToast(`Đã đồng bộ thành công ${plData.length} playlist từ Admin!`, 'success');
+              showToast(`Đã đồng bộ thành công ${plData.length} playlist (v${remote.version}) từ Admin!`, 'success');
               checkGithubUpdates(resultContainer);
             } else {
               showToast('Dữ liệu playlist từ Admin không đúng định dạng!', 'error');
@@ -5825,17 +5826,18 @@
     throw new Error('Dữ liệu không đúng cấu trúc playlist chuẩn');
   }
 
-  function smartUpdatePlaylists(newCuratedPlaylists, keepUserCustom = true) {
+  function smartUpdatePlaylists(newCuratedPlaylists, keepUserCustom = true, targetVersion = null) {
     const current = getPlaylists();
+    const verToSave = targetVersion || (newCuratedPlaylists[0] && newCuratedPlaylists[0].version) || APP_VERSION;
     if (!keepUserCustom) {
       savePlaylists(newCuratedPlaylists);
-      localStorage.setItem(STORAGE_KEYS.PLAYLISTS_VERSION, APP_VERSION);
+      localStorage.setItem(STORAGE_KEYS.PLAYLISTS_VERSION, verToSave);
       return newCuratedPlaylists;
     }
     const userCustomPlaylists = current.filter(p => !CURATED_IDS.includes(p.id));
     const merged = [...newCuratedPlaylists, ...userCustomPlaylists];
     savePlaylists(merged);
-    localStorage.setItem(STORAGE_KEYS.PLAYLISTS_VERSION, APP_VERSION);
+    localStorage.setItem(STORAGE_KEYS.PLAYLISTS_VERSION, verToSave);
     return merged;
   }
 
