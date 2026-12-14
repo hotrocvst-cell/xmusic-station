@@ -4964,6 +4964,15 @@ console.log('✅ Đã đồng bộ thành công ' + ${currentPlaylists.length} +
     releasesUrl: 'https://github.com/hotrocvst-cell/xmusic-station/releases/latest'
   });
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function compareVersions(v1, v2) {
     if (!v1 || !v2) return 0;
     const p1 = String(v1).replace(/^v/, '').split('.').map(Number);

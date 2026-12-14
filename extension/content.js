@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.6.1';
+  const APP_VERSION = '2.6.2';
   console.log('[XMusic Assistant] Initializing script v' + APP_VERSION + ' (Cloud Sync & 3 Curated Playlists - 300 Songs)...');
 
   // Default configuration
@@ -5053,6 +5053,15 @@
     rawUserscriptUrl: 'https://raw.githubusercontent.com/hotrocvst-cell/xmusic-station/main/userscript/xmusic-auto-playlist.user.js',
     releasesUrl: 'https://github.com/hotrocvst-cell/xmusic-station/releases/latest'
   });
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   function compareVersions(v1, v2) {
     if (!v1 || !v2) return 0;
